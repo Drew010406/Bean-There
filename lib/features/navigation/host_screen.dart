@@ -1,11 +1,11 @@
-import 'package:bean_there/screens.dart/top_spots.dart';
+import 'package:bean_there/features/favorites/top_spots.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
-import 'package:bean_there/screens.dart/map_screen.dart';
-import 'package:bean_there/screens.dart/calendar.dart';
+import 'package:bean_there/features/map/map_screen.dart';
+import 'package:bean_there/features/calendar/calendar.dart';
 
-import'package:bean_there/widgets/custom_icon_navbar.dart';
+import'package:bean_there/features/calendar/widgets/custom_icon_navbar.dart';
 
 class HostScreen extends StatefulWidget {
   const HostScreen({super.key});

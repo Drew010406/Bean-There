@@ -136,7 +136,7 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
                   }
 
                   else if (index + 1 == 2) {
-                    return Color.fromARGB(255, 146, 146, 146);
+                    return Color.fromARGB(255, 212, 212, 212);
                   }
 
                   else if (index + 1 == 3) {
@@ -144,7 +144,7 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
                   }
 
                   else {
-                    return Color.fromARGB(128, 161, 156, 156);
+                    return Color.fromARGB(255, 174, 156, 156);
                   }
                 }
 
@@ -230,7 +230,6 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
                     ),
 
                     subtitle: Row(
-
 
                       children: [
 
