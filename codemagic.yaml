@@ -11,11 +11,11 @@ workflows:
       cocoapods: default
     scripts:
       - name: Create .env file
-        script: echo "$DOT_ENV" > .env
+        script: printf "%s\n" "$DOT_ENV" > .env
       - name: Get Flutter packages
         script: flutter pub get
       - name: Build for iOS Simulator
-        script: flutter build ios --debug --simulator
+        script: flutter build ios --release --simulator
       - name: Zip Simulator App
         script: |
           cd build/ios/iphonesimulator
