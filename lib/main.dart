@@ -14,23 +14,34 @@ void main() async {
     
     home: Scaffold(
 
-      appBar: AppBar(
-
-        centerTitle: true,
-        toolbarHeight: 70,
-        title: Text(
-          "Bean There",
-          style: AppTextStyles.appBarTitle,
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(70),
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppColors.primaryContainer,
+            border: Border(
+              top: BorderSide.none,
+              left: BorderSide(color: AppColors.primaryOutline, width: 3),
+              right: BorderSide(color: AppColors.primaryOutline, width: 3),
+              bottom: BorderSide(color: AppColors.primaryOutline, width: 3),
+            ),
+            borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(AppDimensions.radiusLg),
+              bottomRight: Radius.circular(AppDimensions.radiusLg),
+            ),
+          ),
+          child: AppBar(
+            centerTitle: true,
+            toolbarHeight: 70,
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            surfaceTintColor: Colors.transparent,
+            title: Text(
+              "Bean There",
+              style: AppTextStyles.appBarTitle,
+            ),
+          ),
         ),
-        
-        backgroundColor: AppColors.primaryContainer,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
-          side: BorderSide(color: AppColors.primaryOutline, width: 3)
-        ),
-
-        surfaceTintColor: AppColors.primaryOutline,
-
       ),
 
       body: const HostScreen(),
