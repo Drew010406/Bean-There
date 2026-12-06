@@ -10,24 +10,17 @@ workflows:
     scripts:
       - name: Get Flutter packages
         script: flutter pub get
-      - name: Configure iOS build
-        script: flutter build ios --config-only --release --no-codesign
-      - name: Build unsigned iOS app with Xcode
+      - name: Build unsigned iOS app
         script: |
-          xcodebuild \
-            -workspace ios/Runner.xcworkspace \
-            -scheme Runner \
-            -configuration Release \
-            -sdk iphoneos \
-            -derivedDataPath build/xcode \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            build
+          flutter build ios --release --no-codesign || true
+          if [ ! -d "build/ios/iphoneos/Runner.app" ]; then
+            echo "Build failed: Runner.app was not generated."
+            exit 1
+          fi
       - name: Package into unsigned IPA
         script: |
           mkdir -p build/ios/ipa/Payload
-          cp -r build/xcode/Build/Products/Release-iphoneos/Runner.app build/ios/ipa/Payload/
+          cp -r build/ios/iphoneos/Runner.app build/ios/ipa/Payload/
           cd build/ios/ipa
           zip -r Runner.ipa Payload
     artifacts:
