@@ -325,7 +325,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           //ADD DATE BUTTON
           Container(
 
-            margin: EdgeInsets.fromLTRB(AppDimensions.fabLeft, AppDimensions.fabTop, 10, 10),
+            margin: EdgeInsets.fromLTRB(context.percentWidth(78), context.percentHeight(72), 10, 10),
 
             child: Theme(
               data: Theme.of(context).copyWith(
