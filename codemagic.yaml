@@ -13,14 +13,16 @@ workflows:
       - name: Build unsigned iOS app
         script: |
           flutter build ios --release --no-codesign || true
-          if [ ! -d "build/ios/iphoneos/Runner.app" ]; then
-            echo "Build failed: Runner.app was not generated."
+          APP_PATH=$(find build/ios -name "Runner.app" -type d | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            echo "Build failed: Runner.app was not found anywhere in build/ios."
             exit 1
           fi
+          echo "Found Runner.app at: $APP_PATH"
+          mkdir -p build/ios/ipa/Payload
+          cp -r "$APP_PATH" build/ios/ipa/Payload/
       - name: Package into unsigned IPA
         script: |
-          mkdir -p build/ios/ipa/Payload
-          cp -r build/ios/iphoneos/Runner.app build/ios/ipa/Payload/
           cd build/ios/ipa
           zip -r Runner.ipa Payload
     artifacts:
