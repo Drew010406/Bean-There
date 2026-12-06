@@ -21,6 +21,14 @@ class _MapScreenState extends State<MapScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (mapLibreKey.isEmpty) {
+      return const Scaffold(
+        body: Center(
+          child: Text("Map configuration missing"),
+        ),
+      );
+    }
+
     return Scaffold(
       body: Stack(
         children: [
