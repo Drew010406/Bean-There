@@ -1,3 +1,5 @@
+import 'package:bean_there/core/theme/app_theme.dart';
+import 'package:bean_there/core/utils/context_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -33,19 +35,19 @@ class _MapScreenState extends State<MapScreen> {
           ),
 
           Positioned(
-            top: 20.0,
-            left: 20.0,
-            right: 20.0,
+            top: AppDimensions.lg,
+            left: AppDimensions.lg,
+            right: AppDimensions.lg,
 
 
             child: Container(
 
-              padding: const EdgeInsets.all(10.0),
+              padding: EdgeInsets.all(AppDimensions.sm),
               decoration: BoxDecoration(
-                color: Color.fromARGB(255, 255, 255, 255),
-                borderRadius: BorderRadius.circular(50),
-                
-              ),              
+                color: AppColors.surface,
+                borderRadius: BorderRadius.circular(AppDimensions.radiusFull),
+
+              ),
 
               child: TextField(
                 
@@ -54,13 +56,13 @@ class _MapScreenState extends State<MapScreen> {
                   hint: Text(
                     "Search for a place...",
                     style: GoogleFonts.dmSans(
-                      fontSize: 20.0,
-                      color: Color.fromARGB(255, 136, 131, 131),
+                      fontSize: context.responsiveFontSize(20),
+                      color: AppColors.hint,
                       ),
                   ),
                   icon: Padding(
-                    padding: EdgeInsetsGeometry.only(left: 10.0),
-                    child: Icon(Icons.search, color: Color.fromARGB(255, 209, 93, 143), size: 27.0,),
+                    padding: EdgeInsets.only(left: AppDimensions.sm),
+                    child: Icon(Icons.search, color: AppColors.primary, size: AppDimensions.iconMd,),
                   ) 
                 ),
               )

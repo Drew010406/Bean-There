@@ -1,13 +1,16 @@
+import 'package:bean_there/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
+import 'package:bean_there/core/utils/context_extension.dart';
+
 class CalendarScreen extends StatefulWidget {
   const CalendarScreen({super.key});
 
   @override
-  State<CalendarScreen> createState() => _CalendarScreenState(); 
+  State<CalendarScreen> createState() => _CalendarScreenState();
 }
 
 class _CalendarScreenState extends State<CalendarScreen> {
@@ -32,32 +35,36 @@ class _CalendarScreenState extends State<CalendarScreen> {
   @override
   Widget build(BuildContext context) {
 
+    final screenWidth = context.screenWidth;
+    final screenHeight = context.screenHeight;
+
     var upcomingDates = dateRecord.entries.toList();
+    var overlayPortalController = OverlayPortalController();
 
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 255, 240, 245) ,
+      backgroundColor: AppColors.background,
 
       body: Stack(
 
         children: [
 
-          //BACKGROUND FILLER FOR THE WHITE BACKGROUND IN THE CALENDAR
+         //BACKGROUND FILLER FOR THE WHITE BACKGROUND IN THE CALENDAR
           Container(
-            margin: EdgeInsets.fromLTRB(20.0, 50.0, 20.0, 0),
-            height: 380,
+            margin: EdgeInsets.fromLTRB(AppDimensions.lg, AppDimensions.calendarBackgroundTop, AppDimensions.lg, 0),
+            height: AppDimensions.calendarBackgroundHeight,
             decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: const Color.fromARGB(128, 161, 156, 156), width: 3.0),
-              borderRadius:  BorderRadius.circular(35.0),
-              boxShadow: [BoxShadow(color: const Color.fromARGB(128, 161, 156, 156), offset: Offset(0,3))]    
+              color: AppColors.surface,
+              border: Border.all(color: AppColors.shadow, width: 3.0),
+              borderRadius:  BorderRadius.circular(AppDimensions.radiusLg),
+              boxShadow: [BoxShadow(color: AppColors.shadow, offset: Offset(0,3))]    
             ),
 
           ),
 
           //CALENDAR LAYOUT
           Container(
-            margin: EdgeInsets.fromLTRB(20.0, 0.0, 20.0, 0),
-            padding: EdgeInsets.only(left: 20.0, right: 20.0),
+            margin: EdgeInsets.fromLTRB(AppDimensions.lg, 0.0, AppDimensions.lg, 0),
+            padding: EdgeInsets.only(left: AppDimensions.lg, right: AppDimensions.lg),
             child: TableCalendar(
 
               rowHeight: 45.0,
@@ -81,18 +88,18 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
               headerStyle: HeaderStyle(
 
-                headerPadding: EdgeInsets.only(top: 7.0),
+                headerPadding: EdgeInsets.only(top: AppDimensions.xs),
 
                 titleCentered: true,
                 formatButtonVisible: false,
                 titleTextStyle: GoogleFonts.dmSans(
                   color: const Color.fromARGB(255, 220, 74, 123),
-                  fontSize: 22.0,
+                  fontSize: context.responsiveFontSize(18),
                   fontWeight: FontWeight.bold
                 ),
 
-                leftChevronMargin: EdgeInsets.only(left: 20.0),
-                rightChevronMargin: EdgeInsets.only(right: 20.0),
+                leftChevronMargin: EdgeInsets.only(left: AppDimensions.md),
+                rightChevronMargin: EdgeInsets.only(right: AppDimensions.md),
 
                 leftChevronIcon: Icon(Icons.arrow_back_ios, color: const Color.fromARGB(255, 220, 74, 123),),
                 rightChevronIcon: Icon(Icons.arrow_forward_ios, color: const Color.fromARGB(255, 220, 74, 123),)
@@ -103,26 +110,26 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 markersAlignment: Alignment.center,
                 
 
-                cellMargin: EdgeInsets.all(5.0),
+                cellMargin: EdgeInsets.all(AppDimensions.xs),
                 todayDecoration: ShapeDecoration(
 
-                  color: const Color.fromARGB(255, 228, 159, 189),
+                  color: AppColors.heartPink,
                   shape: HeartBorder(),
                   ),
 
                 selectedDecoration: ShapeDecoration(
 
-                  color: const Color.fromARGB(255, 209, 93, 143),
+                  color: AppColors.primary,
                   shape: HeartBorder(),
                   ),
 
                 defaultTextStyle: GoogleFonts.dmSans(
-                  fontSize: 15.0,
+                  fontSize: context.responsiveFontSize(15),
                   ),
 
                 rowDecoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.only(bottomLeft: Radius.circular(40.0), bottomRight: Radius.circular(40.0)),
+                  borderRadius: BorderRadius.only(bottomLeft: Radius.circular(AppDimensions.radiusXl), bottomRight: Radius.circular(AppDimensions.radiusXl)),
 
                   ),
 
@@ -131,13 +138,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   left: BorderSide(color: Colors.white),
                   bottom: BorderSide(color: Colors.white),
                   right: BorderSide(color: Colors.white),
-                  borderRadius: BorderRadius.circular(40.0),
+                  borderRadius: BorderRadius.circular(AppDimensions.radiusXl),
                   
                   
                 ),
               ),
 
-              daysOfWeekHeight: 80.0,
+              daysOfWeekHeight: AppDimensions.daysOfWeekHeight,
               daysOfWeekStyle: DaysOfWeekStyle(
 
                 decoration: BoxDecoration(
@@ -171,7 +178,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           //UPCOMING DATES LAYOUT
           Container(
           
-            margin: EdgeInsets.only(top: 450, left: 23, right: 19),
+            margin: EdgeInsets.only(top: AppDimensions.upcomingDatesTop, left: 23, right: 19),
 
 
             child: Column(
@@ -218,23 +225,22 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
                       return Container(
 
-                        margin: EdgeInsets.only(top: 5.0, bottom: 10.0),
-                        padding: EdgeInsets.only(left: 10, top: 5, bottom: 5),
+                        margin: EdgeInsets.only(top: AppDimensions.xs, bottom: AppDimensions.sm),
+                        padding: EdgeInsets.fromLTRB(AppDimensions.sm, AppDimensions.xs, AppDimensions.sm, AppDimensions.xs),
                         alignment: Alignment.center,
 
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          border: Border.all(color: const Color.fromARGB(128, 161, 156, 156), width: 2.0),
-                          borderRadius:  BorderRadius.circular(40.0),
-                          boxShadow: [BoxShadow(color: const Color.fromARGB(128, 161, 156, 156), offset: Offset(0,2),)]
-
+                          border: Border.all(color: AppColors.shadow, width: 2.0),
+                          borderRadius:  BorderRadius.circular(AppDimensions.radiusXl),
+                          boxShadow: [BoxShadow(color: AppColors.shadow, offset: Offset(0,2),)]
                         ),
 
                         child: ListTile(
 
                           leading: 
                             CircleAvatar(
-                              radius:30,
+                              radius: AppDimensions.avatarRadius,
                               backgroundImage: AssetImage(logo),  
                           ),
 
@@ -247,7 +253,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
                                 child: Text(
                                   place, 
-                                  style: GoogleFonts.dmSans(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w500),
+                                  style: GoogleFonts.dmSans(color: Colors.black, fontSize: context.responsiveFontSize(20), fontWeight: FontWeight.w500),
                                   maxLines: 3,
                                 ),
                               ),
@@ -257,14 +263,14 @@ class _CalendarScreenState extends State<CalendarScreen> {
                               Container(
 
                                 padding: EdgeInsets.only(top: 2, bottom: 2, left:3, right:3),
-                                height: 30,
-                                width: 70,
+                                height: AppDimensions.dayTagHeight,
+                                width: AppDimensions.dayTagWidth,
 
                                 decoration: BoxDecoration(
                                   border: Border.all(color: Colors.black),
 
-                                  color: const Color.fromARGB(255, 250, 189, 215),
-                                  borderRadius: BorderRadiusGeometry.circular(50.0)                                  
+                                  color: AppColors.tagBackground,
+                                  borderRadius: BorderRadiusGeometry.circular(AppDimensions.radiusFull)                                  
                                 ),
 
                                 child: Text(
@@ -272,7 +278,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                   maxLines: 2,
                                   style: GoogleFonts.dmSans(
                                     color: Colors.black,
-                                    fontSize: 15,
+                                    fontSize: context.responsiveFontSize(15),
                                     fontWeight: FontWeight.bold
                                   ),
                                   textAlign: TextAlign.center,
@@ -290,7 +296,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                               SizedBox(width: 10,),
                               Text(
                                 "$description - $time", 
-                                style: GoogleFonts.dmSans(color: const Color.fromARGB(255, 17, 16, 16), fontSize: 16),
+                                style: GoogleFonts.dmSans(color: const Color.fromARGB(255, 17, 16, 16), fontSize: context.responsiveFontSize(16)),
                                 
                               ),
                             ]
@@ -309,7 +315,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           //ADD DATE BUTTON
           Container(
 
-            margin: EdgeInsets.fromLTRB(340, 650, 10, 10),
+            margin: EdgeInsets.fromLTRB(AppDimensions.fabLeft, AppDimensions.fabTop, 10, 10),
 
             child: Theme(
               data: Theme.of(context).copyWith(
@@ -318,17 +324,59 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
               child: FloatingActionButton(
 
-                onPressed: () {},
-                backgroundColor: Color.fromARGB(255, 227, 93, 138),
+                onPressed: overlayPortalController.toggle,
+                backgroundColor: AppColors.accentPink,
 
                 elevation: 10,
                 
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(50.0)
+                  borderRadius: BorderRadius.circular(AppDimensions.radiusFull)
                 ),
 
-                child: Icon(Icons.add, color: Colors.white, size: 30,)
-                ) ,
+                child: OverlayPortal(
+                  controller: overlayPortalController, 
+                  overlayChildBuilder: (BuildContext context) {
+
+                    return Column(
+                      mainAxisSize: MainAxisSize.min,
+
+                      children: [
+
+                        Container(
+
+                          margin: EdgeInsets.fromLTRB(0, screenHeight * 0.5, 0, 0),
+
+                          height: screenHeight * 0.5,
+                          width: screenWidth,
+
+                          decoration: BoxDecoration(
+                            color: const Color.fromARGB(255, 255, 240, 245),
+                            border: Border.all(color: Colors.white, width: 3),
+                            borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(AppDimensions.radiusXxl),
+                              topRight: Radius.circular(AppDimensions.radiusXxl)
+                            ),
+                          ),
+
+                          child: Column(
+                            mainAxisSize: MainAxisSize.max,
+
+                            children: [
+
+                              Text(
+                                "HELLOO"
+                              )
+                            ],
+                          )
+                        )
+                      ],
+                    
+                    );
+                  },
+                
+                  child: Icon(Icons.add, color: Colors.white, size: AppDimensions.iconLg,)
+                )
+              ),
             ),
 
           )

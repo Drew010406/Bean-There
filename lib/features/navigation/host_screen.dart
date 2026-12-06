@@ -1,3 +1,4 @@
+import 'package:bean_there/core/theme/app_theme.dart';
 import 'package:bean_there/features/favorites/top_spots.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -5,7 +6,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:bean_there/features/map/map_screen.dart';
 import 'package:bean_there/features/calendar/calendar.dart';
 
-import'package:bean_there/features/calendar/widgets/custom_icon_navbar.dart';
+import 'package:bean_there/features/calendar/widgets/custom_icon_navbar.dart';
 
 class HostScreen extends StatefulWidget {
   const HostScreen({super.key});
@@ -42,33 +43,31 @@ class _HostScreenState extends State<HostScreen> {
         decoration: BoxDecoration(
 
           border: Border(
-            top: BorderSide(color: const Color.fromARGB(255, 255, 236, 242), width: 4),
+            top: BorderSide(color: AppColors.primaryContainer, width: 4),
 
           ),
 
-          borderRadius: BorderRadiusDirectional.circular(30),
+          borderRadius: BorderRadiusDirectional.circular(AppDimensions.radiusLg),
 
-          color: const Color.fromARGB(255, 255, 236, 242),
-          //shadowColor: const Color.fromARGB(255, 240, 207, 217),
+          color: AppColors.primaryContainer,
 
           boxShadow: [
-            BoxShadow(color: const Color.fromARGB(255, 240, 207, 217), offset: Offset(0, -4))
+            BoxShadow(color: AppColors.primaryOutline, offset: Offset(0, -4))
           ]
         ),
-        
 
         child: NavigationBarTheme(
 
           data: NavigationBarThemeData(
-            
+
             indicatorColor: Colors.transparent,
             overlayColor: WidgetStatePropertyAll(Colors.transparent),
-            
+
             indicatorShape: RoundedRectangleBorder(
-              borderRadius: BorderRadiusGeometry.circular(30),
+              borderRadius: BorderRadiusGeometry.circular(AppDimensions.radiusLg),
             ),
 
-            labelPadding: EdgeInsets.all(10),
+            labelPadding: EdgeInsets.all(AppDimensions.sm),
             height: 75,
             backgroundColor: Colors.transparent,
 

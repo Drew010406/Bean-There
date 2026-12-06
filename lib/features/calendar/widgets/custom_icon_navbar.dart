@@ -1,3 +1,4 @@
+import 'package:bean_there/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -6,11 +7,11 @@ Widget buildIconWithLabel(IconData icon, String label, bool selected) {
   if (selected) {
     return Container(
     
-      padding: EdgeInsets.fromLTRB(30, 5, 30, 5),
+      padding: EdgeInsets.fromLTRB(AppDimensions.lg, AppDimensions.sm, AppDimensions.lg, AppDimensions.sm),
       decoration: BoxDecoration(
 
-        borderRadius: BorderRadius.circular(30),
-        color: Color.fromARGB(255, 209, 93, 143),
+        borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
+        color: AppColors.primary,
         boxShadow: [
           BoxShadow(color: const Color.fromARGB(255, 141, 112, 124), offset: Offset(0, 3))
         ]
@@ -21,10 +22,10 @@ Widget buildIconWithLabel(IconData icon, String label, bool selected) {
         
         children: [
 
-          Icon(icon, size: 27.0, weight: 1000, color: Colors.white,),
+          Icon(icon, size: AppDimensions.iconMd, weight: 1000, color: Colors.white,),
 
           Padding(
-            padding: EdgeInsetsGeometry.fromLTRB(0, 0, 0, 5)
+            padding: EdgeInsets.only(bottom: AppDimensions.xs)
           ),
 
           Text(
@@ -42,17 +43,17 @@ Widget buildIconWithLabel(IconData icon, String label, bool selected) {
 
   else {
     return Container(
-      padding: EdgeInsets.fromLTRB(30, 5, 30, 5),
+      padding: EdgeInsets.fromLTRB(AppDimensions.lg, AppDimensions.sm, AppDimensions.lg, AppDimensions.sm),
 
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        
+
         children: [
 
-          Icon(icon, size: 27.0, weight: 1000,),
+          Icon(icon, size: AppDimensions.iconMd, weight: 1000,),
 
           Padding(
-            padding: EdgeInsetsGeometry.fromLTRB(0, 0, 0, 5)
+            padding: EdgeInsets.only(bottom: AppDimensions.xs)
           ),
 
           Text(

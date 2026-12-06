@@ -1,4 +1,6 @@
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
+import 'package:bean_there/core/theme/app_theme.dart';
+import 'package:bean_there/core/utils/context_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -6,7 +8,7 @@ import 'package:material_symbols_icons/symbols.dart';
 class TopSpotsScreen extends StatefulWidget {
 
   const TopSpotsScreen({super.key});
-  @override
+  @override 
   State<TopSpotsScreen> createState() => _TopSpotsScreen();
 }
 
@@ -40,7 +42,7 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
           Container(
 
             alignment: Alignment.topCenter,
-            height: 250,
+            height: AppDimensions.headerContainerHeight,
             padding: EdgeInsets.only(top:15, left: 25, right: 25),
 
             child: Column(
@@ -52,14 +54,14 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
                 Text(
                 "Favorites",
                 style: 
-                  GoogleFonts.dmSans(color: Colors.black, fontSize: 50, fontWeight: FontWeight.bold),
+                  GoogleFonts.dmSans(color: Colors.black, fontSize: context.responsiveFontSize(50), fontWeight: FontWeight.bold),
                 ),
 
                 //Favorites description
                 Text(
                   "Here's the list of the spots we've been to, including their ranking and ratings.",
                   style: 
-                    GoogleFonts.dmSans(color: Colors.black, fontSize:15),
+                    GoogleFonts.dmSans(color: Colors.black, fontSize: context.responsiveFontSize(15)),
                     textAlign: TextAlign.center,
                 ),
 
@@ -72,7 +74,7 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
 
                   spacing: 0.0,
 
-                  indicatorSize: Size.fromWidth(110),
+                  indicatorSize: Size.fromWidth(AppDimensions.toggleIndicatorWidth),
                   indicatorTransition: ForegroundIndicatorTransition.fading(),
 
                   textBuilder: (value) => Text(
@@ -80,7 +82,7 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
                     value ? "This week" : "All time",
                     style: GoogleFonts.dmSans(
                       color: Colors.black,
-                      fontSize: 15,
+                      fontSize: context.responsiveFontSize(15),
                       fontWeight: FontWeight.bold
                     ),
                   ),
@@ -89,8 +91,8 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
                     value ? "All time" : "This week",
                     style: GoogleFonts.dmSans(
                       color: Colors.white,
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
+                      fontSize: context.responsiveFontSize(15),
+                      fontWeight: FontWeight.bold
                     ),
                   ),
 
@@ -98,9 +100,9 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
 
                   style: ToggleStyle(
                     backgroundColor: const Color.fromARGB(255, 254, 252, 255)
-,
+                  ,
                     indicatorColor: const Color.fromARGB(255, 255, 132, 173),
-                    borderRadius: BorderRadius.circular(50),
+                    borderRadius: BorderRadius.circular(AppDimensions.radiusFull),
                     borderColor: const Color.fromARGB(128, 161, 156, 156),
                     boxShadow: [
                       BoxShadow(color:const Color.fromARGB(128, 161, 156, 156), offset: Offset(0,2)),
@@ -157,7 +159,7 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     border: Border.all(color: borderColor(index) , width: 3),
-                    borderRadius: BorderRadius.circular(50.0),
+                    borderRadius: BorderRadius.circular(AppDimensions.radiusFull),
                     boxShadow: [BoxShadow(color: borderColor(index), offset: Offset(0,2),)]
                   ),
 
@@ -171,11 +173,11 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
 
                         Text(
                           "${index+1}",
-                          style: GoogleFonts.dmSans(color: borderColor(index), fontSize: 25, fontWeight: FontWeight.bold),
+                          style: GoogleFonts.dmSans(color: borderColor(index), fontSize: context.responsiveFontSize(25), fontWeight: FontWeight.bold),
                         ), 
 
                         CircleAvatar(
-                          radius: 30,
+                          radius: AppDimensions.avatarRadius,
                           backgroundImage: AssetImage(logo),
                         ),
                       ],
@@ -193,7 +195,7 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
                             maxLines: 3,
                             style: GoogleFonts.dmSans(
                               color: Colors.black, 
-                              fontSize: 20.0, 
+                              fontSize: context.responsiveFontSize(20), 
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -205,8 +207,8 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
                           
                           padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 2.0),
                           decoration: BoxDecoration(
-                            color: const Color.fromARGB(255, 250, 189, 215),
-                            borderRadius: BorderRadius.circular(50.0),
+                            color: AppColors.tagBackground,
+                            borderRadius: BorderRadius.circular(AppDimensions.radiusFull),
                             
                           ),
 
@@ -217,7 +219,7 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
                                 "$rating",
                                 style: GoogleFonts.dmSans(
                                   color: const Color.fromARGB(255, 30, 30, 30), 
-                                  fontSize: 15.0, 
+                                  fontSize: context.responsiveFontSize(15), 
                                   fontWeight: FontWeight.bold,
                                   ),
                               ),
@@ -241,12 +243,12 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
                           decoration: BoxDecoration(
                             color: Color.fromARGB(255, 253, 220, 227),
                             border: Border.all(color: Colors.transparent),
-                            borderRadius: BorderRadius.circular(50),
+                            borderRadius: BorderRadius.circular(AppDimensions.radiusFull),
                           ),
 
                           child: Text(
                             label,
-                            style: GoogleFonts.dmSans(color: const Color.fromARGB(255, 35, 34, 34), fontSize: 12.0, fontWeight: FontWeight.bold),
+                            style: GoogleFonts.dmSans(color: const Color.fromARGB(255, 35, 34, 34), fontSize: context.responsiveFontSize(12), fontWeight: FontWeight.bold),
                           )
                         ),
 
@@ -258,7 +260,6 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
                 );
 
 
-
               })
 
 
@@ -266,6 +267,7 @@ class _TopSpotsScreen extends State<TopSpotsScreen> {
         ],
       )
     );
+
   }
 
 }
