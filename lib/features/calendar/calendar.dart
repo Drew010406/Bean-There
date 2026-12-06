@@ -32,6 +32,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
     "Random ass cafe": ("Monthsarry Date", DateTime(2026, 10, 19, 19, 30), "assets/images/kafe_aldaw.jpg")
   };
 
+  void _onDateTapped(MapEntry<String, (String, DateTime, String)> entry) {
+    debugPrint("Tapped: ${entry.key}");
+  }
+
   @override
   Widget build(BuildContext context) {
 
@@ -222,86 +226,92 @@ class _CalendarScreenState extends State<CalendarScreen> {
                         day = DateFormat('MMM dd').format(date);
                       }
 
+                      //ITEMS
+                      return InkWell(
+                        onTap: () => _onDateTapped(scheduledDate),
+                        borderRadius: BorderRadius.circular(AppDimensions.radiusXl),
+                        child: Container(
 
-                      return Container(
+                          margin: EdgeInsets.only(top: AppDimensions.xs, bottom: AppDimensions.sm),
+                          padding: EdgeInsets.fromLTRB(AppDimensions.sm, AppDimensions.xs, AppDimensions.sm, AppDimensions.xs),
+                          alignment: Alignment.center,
 
-                        margin: EdgeInsets.only(top: AppDimensions.xs, bottom: AppDimensions.sm),
-                        padding: EdgeInsets.fromLTRB(AppDimensions.sm, AppDimensions.xs, AppDimensions.sm, AppDimensions.xs),
-                        alignment: Alignment.center,
-
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          border: Border.all(color: AppColors.shadow, width: 2.0),
-                          borderRadius:  BorderRadius.circular(AppDimensions.radiusXl),
-                          boxShadow: [BoxShadow(color: AppColors.shadow, offset: Offset(0,2),)]
-                        ),
-
-                        child: ListTile(
-
-                          leading: 
-                            CircleAvatar(
-                              radius: AppDimensions.avatarRadius,
-                              backgroundImage: AssetImage(logo),  
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            border: Border.all(color: AppColors.shadow, width: 2.0),
+                            borderRadius:  BorderRadius.circular(AppDimensions.radiusXl),
+                            boxShadow: [BoxShadow(color: AppColors.shadow, offset: Offset(0,2),)]
                           ),
 
-                          title: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          child: ListTile(
 
-                            children: [
-                              Padding(
-                                padding: EdgeInsets.only(left: 5),
+                            leading: CircleAvatar(
+                              radius: 24.0,
+                              backgroundImage: AssetImage(logo),
+                              
+                            ), 
 
-                                child: Text(
-                                  place, 
-                                  style: GoogleFonts.dmSans(color: Colors.black, fontSize: context.responsiveFontSize(20), fontWeight: FontWeight.w500),
-                                  maxLines: 3,
-                                ),
-                              ),
-
-                              const SizedBox(width: 8.0,),
-
-                              Container(
-
-                                padding: EdgeInsets.only(top: 2, bottom: 2, left:3, right:3),
-                                height: AppDimensions.dayTagHeight,
-                                width: AppDimensions.dayTagWidth,
-
-                                decoration: BoxDecoration(
-                                  border: Border.all(color: Colors.black),
-
-                                  color: AppColors.tagBackground,
-                                  borderRadius: BorderRadiusGeometry.circular(AppDimensions.radiusFull)                                  
-                                ),
-
-                                child: Text(
-                                  day,
-                                  maxLines: 2,
-                                  style: GoogleFonts.dmSans(
-                                    color: Colors.black,
-                                    fontSize: context.responsiveFontSize(15),
-                                    fontWeight: FontWeight.bold
+                            title: Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    place, 
+                                    style: GoogleFonts.dmSans(color: Colors.black, fontSize: context.responsiveFontSize(18), fontWeight: FontWeight.bold),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
-                                  textAlign: TextAlign.center,
+                                ),
 
+                                const SizedBox(width: 8.0,),
+
+                                Container(
+
+                                  padding: EdgeInsets.only(top: 2, bottom: 2, left:3, right:3),
+                                  height: AppDimensions.dayTagHeight,
+                                  width: AppDimensions.dayTagWidth,
+
+                                  decoration: BoxDecoration(
+                                    border: Border.all(color: Colors.black),
+
+                                    color: AppColors.tagBackground,
+                                    borderRadius: BorderRadiusGeometry.circular(AppDimensions.radiusFull)                                  
+                                  ),
+
+                                  child: Text(
+                                    day,
+                                    maxLines: 2,
+                                    style: GoogleFonts.dmSans(
+                                      color: Colors.black,
+                                      fontSize: context.responsiveFontSize(15),
+                                      fontWeight: FontWeight.bold
+                                    ),
+                                    textAlign: TextAlign.center,
+
+                                  )
                                 )
-                              )
 
-                            ],
-                          ),
-                           
-                          subtitle: Row(
-
-                            children: [
-                              Icon(Icons.schedule, color: Colors.grey),
-                              SizedBox(width: 10,),
-                              Text(
-                                "$description - $time", 
-                                style: GoogleFonts.dmSans(color: const Color.fromARGB(255, 17, 16, 16), fontSize: context.responsiveFontSize(16)),
-                                
-                              ),
-                            ]
+                              ],
                             ),
-                          isThreeLine: true,
+                             
+                            subtitle: Row(
+
+                              children: [
+                                Icon(Icons.schedule, color: Colors.grey),
+                                SizedBox(width: 10,),
+                                Expanded(
+                                  child: Text(
+                                    "$description - $time", 
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: GoogleFonts.dmSans(color: const Color.fromARGB(255, 17, 16, 16), fontSize: context.responsiveFontSize(14)),
+                                    
+                                  ),
+                                ),
+                              ]
+                              ),
+                            isThreeLine: true,
+                        )
                       )
                       );
                       

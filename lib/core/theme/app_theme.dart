@@ -44,8 +44,8 @@ class AppDimensions {
   static const double calendarBackgroundTop = 50.0;
   static const double calendarBackgroundHeight = 380.0;
   static const double upcomingDatesTop = 450.0;
-  static const double fabLeft = 340.0;
-  static const double fabTop = 650.0;
+  static const double fabLeft = 310.0;
+  static const double fabTop = 620.0;
   static const double headerContainerHeight = 250.0;
   static const double toggleIndicatorWidth = 110.0;
   static const double dayTagWidth = 70.0;
